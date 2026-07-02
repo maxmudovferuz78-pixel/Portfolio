@@ -1,0 +1,234 @@
+{% extends "portfolio_app/base.html" %}
+{% load static %}
+
+{% block content %}
+
+{{ terminal_json|json_script:"terminal-json-data" }}
+<script>
+  window.PROFILE_JSON = JSON.parse(document.getElementById('terminal-json-data').textContent);
+</script>
+
+<div class="scanline"></div>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a href="#hero" class="brand">
+      <span class="brand__bracket">&lt;</span>{{ profile.full_name }}<span class="brand__bracket">/&gt;</span>
+    </a>
+    <nav class="routes" aria-label="Asosiy navigatsiya">
+      {% for item in nav_items %}
+      <a href="#{{ item.anchor }}" class="route">
+        <span class="route__method route__method--{{ item.method|lower }}">{{ item.method }}</span>
+        <span class="route__path">{{ item.path }}</span>
+      </a>
+      {% endfor %}
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Menyuni ochish">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <div class="hero__grid">
+      <div class="hero__intro">
+        <div class="hero__avatar">
+          <img src="{% static profile.avatar_image %}" alt="{{ profile.full_name }} — {{ profile.role }}">
+        </div>
+        <div class="status-pill">
+          <span class="status-dot status-dot--{{ profile.status }}"></span>
+          Hozir ishlash uchun ochiqman
+        </div>
+        <h1 class="hero__title">
+          Salom, men <span class="accent">{{ profile.full_name }}</span>man.
+        </h1>
+        <p class="hero__tagline">{{ profile.tagline }}</p>
+        <div class="hero__cta">
+          <a href="#projects" class="btn btn--primary">Loyihalarni ko'rish</a>
+          <a href="#contact" class="btn btn--ghost">Bog'lanish</a>
+        </div>
+      </div>
+
+      <div class="hero__terminal">
+        <div class="terminal">
+          <div class="terminal__bar">
+            <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+            <span class="terminal__title">profile.json — GET /api/v1/me</span>
+          </div>
+          <pre class="terminal__body"><code id="jsonOutput"></code><span class="cursor">&#9608;</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="section__head">
+      <span class="section__eyebrow">GET /about &rarr; 200 OK</span>
+      <h2 class="section__title">Men haqimda</h2>
+    </div>
+    <div class="about__grid">
+      <p class="about__bio">{{ profile.bio }}</p>
+      <div class="about__meta">
+        <div class="meta-row"><span class="meta-key">location</span><span class="meta-val">{{ profile.location }}</span></div>
+        <div class="meta-row"><span class="meta-key">role</span><span class="meta-val">{{ profile.role }}</span></div>
+        <div class="meta-row"><span class="meta-key">experience</span><span class="meta-val">{{ profile.years_experience }} yil</span></div>
+      </div>
+    </div>
+
+    {% if experience %}
+    <div class="timeline">
+      {% for job in experience %}
+      <div class="timeline__item">
+        <div class="timeline__dot"></div>
+        <div class="timeline__content">
+          <div class="timeline__top">
+            <h3>{{ job.role }}</h3>
+            <span class="timeline__period">{{ job.period }}</span>
+          </div>
+          <p class="timeline__company">{{ job.company }}</p>
+          <p class="timeline__desc">{{ job.description }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section section--muted">
+    <div class="section__head">
+      <span class="section__eyebrow">GET /skills &rarr; 200 OK</span>
+      <h2 class="section__title">Ko'nikmalar</h2>
+    </div>
+    <div class="skills__grid">
+      {% for group in skills %}
+      <div class="skill-card">
+        <h3 class="skill-card__title">{{ group.category }}</h3>
+        <div class="skill-card__tags">
+          {% for item in group.items %}
+          <span class="tag">{{ item }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <div class="section__head">
+      <span class="section__eyebrow">GET /projects &rarr; 200 OK</span>
+      <h2 class="section__title">Loyihalar</h2>
+    </div>
+    <div class="projects__list">
+      {% for project in projects %}
+      <article class="project-card">
+        {% if project.image %}
+        <div class="project-card__image">
+          <img src="{% static project.image %}" alt="{{ project.name }}" loading="lazy">
+        </div>
+        {% endif %}
+        <div class="project-card__head">
+          <span class="route__method route__method--{{ project.method|lower }}">{{ project.method }}</span>
+          <code class="project-card__endpoint">{{ project.endpoint }}</code>
+          <span class="status-code">{{ project.status_code }}</span>
+        </div>
+        <h3 class="project-card__name">{{ project.name }}</h3>
+        <p class="project-card__desc">{{ project.description }}</p>
+        <div class="project-card__tech">
+          {% for t in project.tech %}
+          <span class="tag tag--sm">{{ t }}</span>
+          {% endfor %}
+        </div>
+        <div class="project-card__links">
+          {% if project.github_url %}
+          <a href="{{ project.github_url }}" target="_blank" rel="noopener" class="link-arrow">GitHub &rarr;</a>
+          {% endif %}
+          {% if project.demo_url %}
+          <a href="{{ project.demo_url }}" target="_blank" rel="noopener" class="link-arrow">Demo &rarr;</a>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section section--muted">
+    <div class="section__head">
+      <span class="section__eyebrow">POST /contact &rarr; 201 Created</span>
+      <h2 class="section__title">Bog'lanish</h2>
+    </div>
+
+    {% if messages %}
+    <div class="form-messages">
+      {% for message in messages %}
+      <div class="form-message form-message--{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="contact__grid">
+      <form class="contact-form" action="{% url 'contact_submit' %}" method="post">
+        {% csrf_token %}
+        <label class="field">
+          <span class="field__label">"name"</span>
+          <input type="text" name="name" placeholder="Ismingiz" required>
+        </label>
+        <label class="field">
+          <span class="field__label">"email"</span>
+          <input type="email" name="email" placeholder="email@example.com" required>
+        </label>
+        <label class="field">
+          <span class="field__label">"message"</span>
+          <textarea name="message" rows="5" placeholder="Xabaringiz..." required></textarea>
+        </label>
+        <button type="submit" class="btn btn--primary">Yuborish &rarr;</button>
+      </form>
+
+      <div class="contact-info">
+        <p class="contact-info__lead">{{ contact.availability }}</p>
+
+        <div class="contact-cards">
+          <a href="{{ contact.telegram_url }}" target="_blank" rel="noopener" class="contact-card contact-card--telegram">
+            <span class="contact-card__icon" data-icon="telegram"></span>
+            <span class="contact-card__body">
+              <span class="contact-card__label">Telegram</span>
+              <span class="contact-card__value">{{ contact.telegram }}</span>
+            </span>
+            <span class="contact-card__arrow">&rarr;</span>
+          </a>
+          <a href="{{ contact.email_url }}" class="contact-card contact-card--email">
+            <span class="contact-card__icon" data-icon="email"></span>
+            <span class="contact-card__body">
+              <span class="contact-card__label">Email</span>
+              <span class="contact-card__value">{{ contact.email }}</span>
+            </span>
+            <span class="contact-card__arrow">&rarr;</span>
+          </a>
+        </div>
+
+        <div class="socials">
+          {% for social in socials %}
+          <a href="{{ social.url }}" target="_blank" rel="noopener" class="social-link">
+            <span class="social-link__icon" data-icon="{{ social.icon }}"></span>
+            {{ social.label }}
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>&copy; <span id="year"></span> {{ profile.full_name }}. Barcha huquqlar himoyalangan.</p>
+  <p class="footer__status">
+    <span class="status-dot status-dot--{{ profile.status }}"></span> HTTP/1.1 200 OK
+  </p>
+</footer>
+
+{% endblock %}
