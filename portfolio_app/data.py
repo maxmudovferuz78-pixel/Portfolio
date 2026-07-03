@@ -5,32 +5,30 @@ O'zingizning ma'lumotlaringiz bilan bemalol almashtiring.
 """
 
 PROFILE = {
-    "full_name": "Ism Familiya",
+    "full_name": "Feruz Maxmudov",
     "role": "Backend Developer",
-    "tagline": "API'lar orqasidagi mantiqni quraman — tez, ishonchli, masshtablanuvchi.",
+    "tagline": "Python, Django va FastAPI yordamida yuqori yuklanishga bardoshli kodlar, kuchli API'lar va ishonchli backend arxitekturalarini yarataman. Murakkab biznes muammolarni toza va samarali kod orqali hal etish — mening asosiy maqsadim.",
     "bio": (
-        "Men backend dasturchiman va server tomonidagi arxitektura, "
-        "ma'lumotlar bazasi dizayni hamda REST API'larni ishlab chiqishga ixtisoslashganman. "
-        "Bu matnni o'z tajribangiz va yo'nalishingiz bilan almashtiring."
+        "Python Backend Dasturchi | Yuqori yuklamali tizimlar (High-Load) va modulli monolit arxitekturasiga ixtisoslashgan. Toza kod, optimizatsiya va AI (sun'iy intellekt) integratsiyalariga ishtiyoqi baland."
     ),
-    "location": "Toshkent, O'zbekiston",
-    "avatar_initials": "II",  # Ism Ismoilov kabi bosh harflar
-    "avatar_image": "images/avatar-placeholder.jpg",  # static/ papkasiga nisbatan yo'l
+    "location": "Qashqadaryo, O'zbekiston",
+    "avatar_initials": "F",  # Ism Ismoilov kabi bosh harflar
+    "avatar_image": "images/photo_2026-07-01_21-34-48.jpg",  # static/ papkasiga nisbatan yo'l
     "status": "online",  # online | busy | offline — status nuqtasi uchun
-    "years_experience": 2,
+    "years_experience": "",
 }
 
 SKILLS = [
     {"category": "Tillar", "items": ["Python", "SQL"]},
-    {"category": "Freymvorklar", "items": ["Django", "Django REST Framework",]},
-    {"category": "Ma'lumotlar bazasi", "items": ["PostgreSQL", "Redis", "SQLite"]},
-    {"category": "Vositalar", "items": ["Docker", "Git",]},
+    {"category": "Freymvorklar", "items": ["Django", "Django REST Framework", "DRF", "Telegram bot"]},
+    {"category": "Ma'lumotlar bazasi", "items": ["PostgreSQL",  "SQLite"]},
+    {"category": "Vositalar", "items": ["Docker", "Git", "Celery", "Github", "Redis", "Cloude ai", "Swagger"]},
 ]
 
 PROJECTS = [
     {
         "id": 1,
-        "name": "Loyiha Nomi 1",
+        "name": "SmartTaxi",
         "method": "GET",
         "endpoint": "/api/v1/projects/1",
         "description": "Loyiha haqida qisqa tavsif — nima muammoni hal qilgani va qanday natija bergani.",
@@ -38,7 +36,7 @@ PROJECTS = [
         "status_code": 200,
         "github_url": "https://github.com/username/project-1",
         "demo_url": "",
-        "image": "images/project-1.jpg",
+        "image": "images/img.png",
     },
     {
         "id": 2,
@@ -70,34 +68,34 @@ EXPERIENCE = [
     {
         "role": "Backend Developer",
         "company": "Kompaniya Nomi",
-        "period": "2024 — hozirgi kun",
+        "period": "2026 — hozirgi kun",
         "description": "Vazifalaringiz va yutuqlaringiz haqida qisqa tavsif yozing.",
     },
     {
         "role": "Junior Developer",
         "company": "Oldingi Kompaniya",
-        "period": "2023 — 2024",
+        "period": "2026",
         "description": "Vazifalaringiz va yutuqlaringiz haqida qisqa tavsif yozing.",
     },
 ]
 
 SOCIALS = [
-    {"label": "GitHub", "url": "https://github.com/username", "icon": "github"},
-    {"label": "LinkedIn", "url": "https://linkedin.com/in/username", "icon": "linkedin"},
+    {"label": "GitHub", "url": "https://github.com/maxmudovferuz78-pixel", "icon": "github"},
+    {"label": "LinkedIn", "url": "http://www.linkedin.com/in/maxmudov-feruz-30b658404", "icon": "linkedin"},
 ]
 
 CONTACT = {
-    "email": "email@example.com",
-    "email_url": "mailto:email@example.com",
-    "telegram": "@username",
-    "telegram_url": "https://t.me/username",
+    "email": "maxmudovferuz78@gmail.com",
+    "email_url": "mailto:maxmudovferuz78.com",
+    "telegram": "@Feruz_0111",
+    "telegram_url": "https://t.me/Feruz_0111",
     "availability": "Yangi loyihalar uchun ochiqman",
 }
 
 NAV_ITEMS = [
-    {"label": "Bosh sahifa", "method": "GET", "path": "/", "anchor": "hero"},
-    {"label": "Men haqimda", "method": "GET", "path": "/about", "anchor": "about"},
-    {"label": "Ko'nikmalar", "method": "GET", "path": "/skills", "anchor": "skills"},
-    {"label": "Loyihalar", "method": "GET", "path": "/projects", "anchor": "projects"},
-    {"label": "Aloqa", "method": "POST", "path": "/contact", "anchor": "contact"},
+    {"label": "Bosh sahifa", "method": "GET", "path": "Bosh sahifa", "anchor": "hero"},
+    {"label": "Men haqimda", "method": "GET", "path": "Men haqimda", "anchor": "about"},
+    {"label": "Ko'nikmalar", "method": "GET", "path": "Ko'nikmalar", "anchor": "skills"},
+    {"label": "Loyihalar", "method": "GET", "path": "Loyihalar", "anchor": "projects"},
+    {"label": "Aloqa", "method": "POST", "path": "Aloqa", "anchor": "contact"},
 ]
