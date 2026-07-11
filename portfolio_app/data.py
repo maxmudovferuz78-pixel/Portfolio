@@ -12,7 +12,7 @@ PROFILE = {
         "Python Backend Dasturchi | Yuqori yuklamali tizimlar (High-Load) va modulli monolit arxitekturasiga ixtisoslashgan. Toza kod, optimizatsiya va AI (sun'iy intellekt) integratsiyalariga ishtiyoqi baland."
     ),
     "location": "Qashqadaryo, O'zbekiston",
-    "avatar_initials": "F",  # Ism Ismoilov kabi bosh harflar
+    "avatar_initials": "Feruz Maxmudov",  # Ism Ismoilov kabi bosh harflar
     "avatar_image": "images/photo_2026-07-01_21-34-48.jpg",  # static/ papkasiga nisbatan yo'l
     "status": "online",  # online | busy | offline — status nuqtasi uchun
     "years_experience": "",
@@ -22,7 +22,7 @@ SKILLS = [
     {"category": "Tillar", "items": ["Python", "SQL"]},
     {"category": "Freymvorklar", "items": ["Django", "Django REST Framework", "DRF", "Telegram bot"]},
     {"category": "Ma'lumotlar bazasi", "items": ["PostgreSQL",  "SQLite"]},
-    {"category": "Vositalar", "items": ["Docker", "Git", "Celery", "Github", "Redis", "Cloude ai", "Swagger"]},
+    {"category": "Vositalar", "items": ["Docker", "Git", "CI/CD", "RabbitMQ", "Celery", "Github", "Redis", "Cloude ai", "Swagger"]},
 ]
 
 PROJECTS = [
@@ -31,51 +31,51 @@ PROJECTS = [
         "name": "SmartTaxi",
         "method": "GET",
         "endpoint": "/api/v1/projects/1",
-        "description": "Loyiha haqida qisqa tavsif — nima muammoni hal qilgani va qanday natija bergani.",
-        "tech": ["Django", "PostgreSQL", "Docker"],
+        "description": "Shahar atrofi va qishloq hududlari uchun moslashtirilgan mintaqaviy taksi avtomatlashtirish platforma.",
+        "tech": ["Python", "Django", "PostgreSQL", "Payme API", "Click API", "Geolocation API", "Telegram Bot API", "SMS Gateway API" , "Celery", "Redis"],
         "status_code": 200,
-        "github_url": "https://github.com/username/project-1",
+        "github_url": "https://github.com/maxmudovferuz78-pixel/SmartTaxi",
         "demo_url": "",
         "image": "images/img.png",
     },
     {
         "id": 2,
-        "name": "Loyiha Nomi 2",
+        "name": "Maxway",
         "method": "POST",
         "endpoint": "/api/v1/projects/2",
-        "description": "Loyiha haqida qisqa tavsif — nima muammoni hal qilgani va qanday natija bergani.",
-        "tech": ["FastAPI", "Redis", "Celery"],
+        "description": "Django shablonlaridan foydalangan holda ommaviy do'kon va maxsus ma'muriy boshqaruv panelini o'z ichiga olgan to'liq stackli elektron tijorat platforma",
+        "tech": ["Python", "Django", "PostgreSQL" "Celery", "Redis"],
         "status_code": 201,
-        "github_url": "https://github.com/username/project-2",
+        "github_url": "https://github.com/maxmudovferuz78-pixel/MaxWay",
         "demo_url": "",
-        "image": "images/project-2.jpg",
+        "image": "images/img_3.png",
     },
     {
         "id": 3,
-        "name": "Loyiha Nomi 3",
+        "name": "Ecommerce",
         "method": "GET",
         "endpoint": "/api/v1/projects/3",
-        "description": "Loyiha haqida qisqa tavsif — nima muammoni hal qilgani va qanday natija bergani.",
-        "tech": ["Django REST", "JWT", "Swagger"],
+        "description": "Bu platforma koʻplab mustaqil sotuvchilar oʻz mahsulotlarini sota oladigan tizimning (masalan, Uzum Market, Amazon kabi) server, ya'ni orqa foni qismi.",
+        "tech": ["Python", "Django", "PostgreSQL", "Docker", "JWT Authentication", "Role-Based Access Control (RBAC)", "Swagger"],
         "status_code": 200,
-        "github_url": "https://github.com/username/project-3",
+        "github_url": "https://github.com/maxmudovferuz78-pixel/Ecommerce",
         "demo_url": "",
-        "image": "images/project-3.jpg",
+        "image": "images/img_2.png",
     },
 ]
 
 EXPERIENCE = [
     {
         "role": "Backend Developer",
-        "company": "Kompaniya Nomi",
+        "company": "",
         "period": "2026 — hozirgi kun",
-        "description": "Vazifalaringiz va yutuqlaringiz haqida qisqa tavsif yozing.",
+        "description": "Python va Django REST Frameworkda amaliy tajribaga ega bo'lgan motivatsiyaga ega Backend dasturchisi. RESTful API-larini yaratish, JWT autentifikatsiyasini amalga oshirish va Celery, PostgreSQL, Docker va CI/CD kabi vositalar bilan ishlash bo'yicha malakaga ega. Telegram botlari va SMS xizmatlarini o'z ichiga olgan integratsiyalarni ishlab chiqdi. Ishlab chiqarish darajasidagi backend tizimlariga hissa qo'shishga ishtiyoqmand.",
     },
     {
         "role": "Junior Developer",
-        "company": "Oldingi Kompaniya",
+        "company": "",
         "period": "2026",
-        "description": "Vazifalaringiz va yutuqlaringiz haqida qisqa tavsif yozing.",
+        "description": "",
     },
 ]
 
